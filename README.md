@@ -66,7 +66,7 @@ Server options: `--port 8080 --data data/state.json --web frontend/dist`.
 | C++ unit tests, Linux g++ 13 | 1564 of 1564 passed, also clean under AddressSanitizer and UBSan |
 | REST test (`scripts/smoke_test.py`), Linux | all passed |
 | 100 simultaneous incident requests, Linux | 100 unique IDs, none lost |
-| C++ unit tests on Windows (`test.ps1`) | not yet recorded |
+| C++ unit tests on Windows (`test.ps1`) | passed |
 | Frontend unit tests | none written |
 
 ## Not included
