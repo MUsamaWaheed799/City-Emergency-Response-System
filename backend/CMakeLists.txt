@@ -1,0 +1,27 @@
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+find_package(Threads REQUIRED)
+
+add_library(cers_core STATIC src/Graph.cpp src/EmergencySystem.cpp src/Storage.cpp src/Benchmark.cpp)
+target_include_directories(cers_core PUBLIC include third_party)
+
+add_executable(cers_server src/main.cpp src/Api.cpp)
+target_link_libraries(cers_server PRIVATE cers_core Threads::Threads)
+add_executable(cers_bench src/bench_main.cpp)
+target_link_libraries(cers_bench PRIVATE cers_core)
+add_executable(cers_tests tests/tests.cpp)
+target_link_libraries(cers_tests PRIVATE cers_core)
+add_test(NAME backend COMMAND cers_tests)
+
+if(WIN32)
+  target_compile_definitions(cers_server PRIVATE _WIN32_WINNT=0x0A00)
+  target_link_libraries(cers_server PRIVATE ws2_32)
+endif()
+if(MINGW)   # self-contained .exe files that run without MSYS2 on PATH
+  foreach(t cers_server cers_bench cers_tests)
+    target_link_options(${t} PRIVATE -static)
+  endforeach()
+endif()

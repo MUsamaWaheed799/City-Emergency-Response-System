@@ -1,0 +1,7 @@
+build/
+build-win/
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+data/state*.json*
+*.exe

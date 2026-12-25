@@ -1,0 +1,28 @@
+classDiagram
+  direction LR
+  class EmergencySystem { +report() +dispatchNext() +assign() +updateRoad() +complete() }
+  class AVLTree { +insert() +erase() +find() +range() }
+  class MaxHeap { +push() +pop() +remove() +age() }
+  class Graph { +dijkstra() +astar() +timesTo() +bfs() +dfs() +scc() +prim() +kruskal() }
+  class Area { +find() +add() +countNodes() +sum() }
+  class Incident
+  class Ambulance
+  class Road
+  class Junction
+  class MinHeap
+  class DSU
+  class ApiRoutes
+  class Storage
+  ApiRoutes --> EmergencySystem
+  Storage --> EmergencySystem
+  EmergencySystem *-- AVLTree
+  EmergencySystem *-- MaxHeap
+  EmergencySystem *-- Graph
+  EmergencySystem *-- Area
+  EmergencySystem *-- "0..*" Ambulance
+  AVLTree o-- "0..*" Incident
+  Graph *-- "100..*" Junction
+  Graph *-- "250..*" Road
+  Graph ..> MinHeap
+  Graph ..> DSU
+  Area *-- "0..*" Area
