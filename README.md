@@ -2,6 +2,21 @@
 
 C++17 backend (all data structures and algorithms) with a REST API, and a React + TypeScript console with a Leaflet map.
 
+Repository: https://github.com/MUsamaWaheed799/City-Emergency-Response-System
+
+## Features
+- Weighted city graph: 100 junctions, 261 roads, one-way roads, closures and traffic
+- AVL tree for incident records, max-heap with aging for priority, general tree for city, zones and sectors
+- Dijkstra and A*, BFS, DFS, Tarjan strongly connected components, Prim and Kruskal
+- Ambulance dispatch with route recalculation when roads change
+- Benchmarks at 100, 1,000 and 10,000 junctions
+
+## Get the code
+```powershell
+git clone https://github.com/MUsamaWaheed799/City-Emergency-Response-System.git
+cd City-Emergency-Response-System
+```
+
 ## Install (Windows, no Visual Studio needed)
 1. Install MSYS2 from https://www.msys2.org, open **MSYS2 UCRT64** and run:
    `pacman -S --needed mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-make`
@@ -43,17 +58,15 @@ Server options: `--port 8080 --data data/state.json --web frontend/dist`.
 7. Radio network: run Prim and Kruskal; the totals match.
 8. Performance: run benchmarks. Settings: reset.
 
-## Verification status (24 December 2026)
+## Verification status
 | Check | Result |
 |---|---|
+| Windows with MSYS2 UCRT64 (g++ 16.2, Node.js 26): setup, build and start | run successfully |
+| Manual tests on Windows | priority dispatch, ambulances, road closure and rerouting, unreachable junction, connected components, radio network, benchmarks and saved data passed |
 | C++ unit tests, Linux g++ 13 | 1564 of 1564 passed, also clean under AddressSanitizer and UBSan |
-| `scripts/smoke_test.py` REST checks | all passed |
-| 100 simultaneous incident requests | 100 unique IDs, none lost |
-| React type-check and production build | passed |
-| Headless Chromium: 12 screens and main workflows | no page errors (street tiles blocked in the test sandbox) |
-| Windows cross-compile with MinGW-w64 | server, tests and benchmark compiled and linked |
-| **Running on real Windows / MSYS2 UCRT64** | **not verified** |
-| **PowerShell scripts** | **not executed** |
+| REST test (`scripts/smoke_test.py`), Linux | all passed |
+| 100 simultaneous incident requests, Linux | 100 unique IDs, none lost |
+| C++ unit tests on Windows (`test.ps1`) | not yet recorded |
 | Frontend unit tests | none written |
 
 ## Not included
